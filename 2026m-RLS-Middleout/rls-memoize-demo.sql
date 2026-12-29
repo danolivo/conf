@@ -111,6 +111,12 @@ CREATE POLICY by_clearance_dt ON data FOR SELECT USING (
           WHERE ug.user_name = current_user
             AND gg.level >= data.access_level
             AND gg.valid_from <= data.created));
+
+SET pg_middleout.memoize_subplan = off;
+SET ROLE alice;
+EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, BUFFERS OFF) SELECT count(*) FROM data;
+RESET ROLE;
+SET pg_middleout.memoize_subplan = on;
 SET ROLE alice;
 EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, BUFFERS OFF) SELECT count(*) FROM data;
 RESET ROLE;
