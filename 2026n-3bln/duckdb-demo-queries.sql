@@ -1,7 +1,7 @@
 -- Query 1: 2.037 s
 SELECT vessel_name, count(*) ct
 FROM ais.parquet
-GROUP BY ALL ORDER BY ct DESC LIMIT 10;
+GROUP BY vessel_name ORDER BY ct DESC LIMIT 10;
 
 -- Query 2: 13.875 s
 CREATE TABLE traffic AS
